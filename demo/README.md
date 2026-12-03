@@ -38,16 +38,21 @@ basis for their "mixed" content policy). Every other room is labeled
 marked unverified, and a room earns trust only from a named firsthand vouch by
 a musician recorded as having played it.
 
-Pay is shown only where a room has published it; everywhere else the card
+Pay is shown where a room has published it or a musician knows it firsthand.
+Three rooms carry "Pays — amount not published" on Rich's firsthand knowledge
+(Dec 3, 2026): Tellus360, Annie Bailey's Irish Public House, and American Bar
+& Grill pay performers — mainly touring musicians and local bands; the
+amounts are unknown to him and no amount is claimed. Everywhere else the card
 reads "Not published." Dog policies are likewise unpublished for every room
 in this demo — the card reads "Not published — ask the room." Nothing on the
 page invents a pay figure, a content policy, or a dog policy.
 
-## The rooms (14)
+## The rooms (16)
 
 Firsthand: Tellus360 (Lancaster, 0.1 mi), Fig & Barrel Pub (York, 23.0 mi).
-Candidates: Zoetropolis Cinema Stillhouse (Lancaster, 0.2 mi), West Art
-(Lancaster, 0.9 mi), Phantom Power (Millersville, 4.0 mi), Bulls Head Public
+Candidates: Annie Bailey's Irish Public House (Lancaster, 0.1 mi),
+Zoetropolis Cinema Stillhouse (Lancaster, 0.2 mi), West Art
+(Lancaster, 0.9 mi), American Bar & Grill (Lancaster, 1.2 mi), Phantom Power (Millersville, 4.0 mi), Bulls Head Public
 House (Lititz, 8.2 mi), Columbia Kettle Works (Columbia, 10.5 mi), Bube's
 Brewery (Mount Joy, 11.6 mi), McCleary's Public House (Marietta, 13.3 mi),
 Moo-Duck Brewery (Elizabethtown, 17.9 mi), Holy Hound Taproom (York, 23.1 mi),
