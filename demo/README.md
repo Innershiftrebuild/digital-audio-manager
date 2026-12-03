@@ -1,8 +1,9 @@
 # BookedStage — the DAM demo
 
-A single self-contained page (`index.html`, no dependencies — open it in any
-browser, phone included) that demonstrates the DAM's venue matching for one
-specific working performer.
+A single page (`index.html` plus one local hero illustration,
+`jordan-night.webp` — no external dependencies; open it in any browser,
+phone included) that demonstrates the DAM's venue matching for one specific
+working performer.
 
 ## The tester's shape
 
