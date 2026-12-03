@@ -1,0 +1,54 @@
+# BookedStage — the DAM demo
+
+A single self-contained page (`index.html`, no dependencies — open it in any
+browser, phone included) that demonstrates the DAM's venue matching for one
+specific working performer.
+
+## The tester's shape
+
+Built for a working busker: one man, a car, a dog, and a guitar on his back.
+Home base: Lancaster, PA. Working radius: 30 miles. The page opens at exactly
+that radius, with the artist category set to Originals.
+
+## What it does
+
+- A radius slider (5–50 miles) and an artist content-category selector
+  (Originals / Covers / Mixed).
+- The list is sorted by distance, nearest first. Distances are straight-line
+  (haversine) miles from Lancaster center (40.0379, -76.3055), computed from
+  each room's town or street coordinates.
+- Filtering mirrors the real engine's pairing rule
+  (`DAMVenueMatcher.content_fits` in `venue_matching.py`, v2.1): an originals
+  artist never matches a covers-only room, a covers artist never matches an
+  originals-only room, and a mixed artist fits any room.
+- Rooms whose content policy is not yet published still show, labeled
+  "Policy not yet published — fit not confirmed" — they are never presented
+  as a confirmed fit.
+
+## The listing rule
+
+Every room on the page is a real room, verified on Dec 2, 2026. Two carry a
+firsthand mark — Tellus360 (Lancaster) and Fig & Barrel Pub (York) — because a
+working busker is recorded as having played them (their open mics, where
+originals and covers share the night; that firsthand record is also the basis
+for their "mixed" content policy). Every other room is labeled
+"Candidate — unverified," per the settled BookedStage rule: candidates stand
+marked unverified, and a room earns trust only from a named firsthand vouch by
+a musician recorded as having played it.
+
+Pay is shown only where a room has published it; everywhere else the card
+reads "Not published." Dog policies are likewise unpublished for every room
+in this demo — the card reads "Not published — ask the room." Nothing on the
+page invents a pay figure, a content policy, or a dog policy.
+
+## The rooms (14)
+
+Firsthand: Tellus360 (Lancaster, 0.1 mi), Fig & Barrel Pub (York, 23.0 mi).
+Candidates: Zoetropolis Cinema Stillhouse (Lancaster, 0.2 mi), West Art
+(Lancaster, 0.9 mi), Phantom Power (Millersville, 4.0 mi), Bulls Head Public
+House (Lititz, 8.2 mi), Columbia Kettle Works (Columbia, 10.5 mi), Bube's
+Brewery (Mount Joy, 11.6 mi), McCleary's Public House (Marietta, 13.3 mi),
+Moo-Duck Brewery (Elizabethtown, 17.9 mi), Holy Hound Taproom (York, 23.1 mi),
+Tröegs Independent Brewing (Hershey, 25.0 mi), The Englewood (Hummelstown,
+25.5 mi), XL Live (Harrisburg, 33.3 mi — outside the 30-mile working radius,
+in the list so the slider has something to exclude).

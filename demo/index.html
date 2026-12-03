@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BookedStage — the DAM demo</title>
+<style>
+  :root{
+    --navy:#0a1628; --navy2:#0f2242; --card:#12294d; --line:#1e3a63;
+    --orange:#ff7a1a; --cyan:#2ec5e8; --ink:#eef4fb; --muted:#9db4d0;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{background:var(--navy); color:var(--ink);
+       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       line-height:1.45; padding:16px;}
+  .wrap{max-width:720px; margin:0 auto;}
+  header h1{font-size:1.6rem; letter-spacing:.5px;}
+  header h1 .bs{color:var(--orange);}
+  header h1 .dam{color:var(--cyan);}
+  .tagline{color:var(--muted); margin:4px 0 16px;}
+  .profile{background:var(--navy2); border:1px solid var(--line); border-left:4px solid var(--orange);
+           border-radius:10px; padding:14px 16px; margin-bottom:18px;}
+  .profile h2{font-size:.85rem; text-transform:uppercase; letter-spacing:1px; color:var(--cyan); margin-bottom:6px;}
+  .profile p{font-size:1rem;}
+  .controls{background:var(--navy2); border:1px solid var(--line); border-radius:10px;
+            padding:14px 16px; margin-bottom:18px;}
+  .controls label{display:block; font-size:.85rem; text-transform:uppercase; letter-spacing:1px;
+                  color:var(--muted); margin:10px 0 6px;}
+  .controls label:first-child{margin-top:0;}
+  .radius-row{display:flex; align-items:center; gap:12px;}
+  input[type=range]{flex:1; accent-color:var(--orange); height:32px;}
+  .radius-val{font-size:1.15rem; font-weight:700; color:var(--orange); min-width:74px; text-align:right;}
+  select{width:100%; padding:10px; font-size:1rem; border-radius:8px;
+         background:var(--card); color:var(--ink); border:1px solid var(--line);}
+  .rule{font-size:.85rem; color:var(--muted); margin-top:10px;}
+  .count{font-size:.95rem; color:var(--cyan); margin:0 0 10px; font-weight:600;}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:10px;
+        padding:14px 16px; margin-bottom:12px;}
+  .card h3{font-size:1.15rem; display:inline;}
+  .dist{float:right; color:var(--orange); font-weight:700; font-size:1.05rem;}
+  .town{color:var(--muted); margin:2px 0 8px;}
+  .badges{margin:0 0 10px;}
+  .badge{display:inline-block; font-size:.75rem; font-weight:700; letter-spacing:.4px;
+         padding:3px 8px; border-radius:20px; margin:0 6px 6px 0; border:1px solid;}
+  .b-first{color:#0a1628; background:var(--orange); border-color:var(--orange);}
+  .b-cand{color:var(--muted); border-color:var(--muted);}
+  .b-fit{color:#0a1628; background:var(--cyan); border-color:var(--cyan);}
+  .b-unpub{color:var(--orange); border-color:var(--orange);}
+  dl{display:grid; grid-template-columns:auto 1fr; gap:2px 12px; font-size:.95rem;}
+  dt{color:var(--muted);}
+  footer{color:var(--muted); font-size:.85rem; margin-top:20px; border-top:1px solid var(--line); padding-top:12px;}
+  .empty{color:var(--muted); text-align:center; padding:24px 0;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1><span class="bs">BookedStage</span> — <span class="dam">the DAM</span> demo</h1>
+    <p class="tagline">Venue matching for working musicians — the DAM begins where the DAW ends.</p>
+  </header>
+
+  <section class="profile">
+    <h2>The performer this demo is built for</h2>
+    <p>Built for a working busker: one man, a car, a dog, and a guitar on his back.
+       Home base: Lancaster, PA. Working radius: 30 miles.</p>
+  </section>
+
+  <section class="controls">
+    <label for="radius">Driving circle — miles from Lancaster</label>
+    <div class="radius-row">
+      <input type="range" id="radius" min="5" max="50" step="1" value="30">
+      <span class="radius-val" id="radiusVal">30 mi</span>
+    </div>
+    <label for="category">What the artist plays</label>
+    <select id="category">
+      <option value="originals" selected>Originals</option>
+      <option value="covers">Covers</option>
+      <option value="mixed">Mixed</option>
+    </select>
+    <p class="rule">The DAM pairing rule: an originals artist never lands in a covers-only room,
+      and a covers artist never lands in an originals-only room. A mixed artist fits any room.
+      Rooms that haven't published a policy still show — labeled, never as a confirmed fit.</p>
+  </section>
+
+  <p class="count" id="count"></p>
+  <main id="list"></main>
+
+  <footer>
+    Distances are straight-line miles from Lancaster center (40.0379, -76.3055).
+    A room earns a firsthand mark only from a named vouch by a musician recorded as having
+    played the room; every other room stands as a candidate, unverified. Pay and dog policies
+    are shown only where a room has published them — everywhere else, ask the room.
+  </footer>
+</div>
+
+<script>
+"use strict";
+/* Venue data — real rooms, verified Dec 2, 2026.
+   policy: "originals" | "covers" | "mixed" | null (not yet published).
+   Only the two firsthand rooms carry a policy, from the performer's own
+   firsthand record (both host open mics he has played, where originals and
+   covers share the night). Every other room's policy is unpublished.
+   pay: null = not published. dog: null = not published. */
+var VENUES = [
+  {name:"Tellus360", town:"Lancaster", dist:0.1, type:"Irish pub & music venue",
+   policy:"mixed", pay:null, dog:null, firsthand:true},
+  {name:"Zoetropolis Cinema Stillhouse", town:"Lancaster", dist:0.2, type:"Cinema, stillhouse & live music room",
+   policy:null, pay:null, dog:null, firsthand:false},
+  {name:"West Art", town:"Lancaster", dist:0.9, type:"Arts venue in a former church — two stages",
+   policy:null, pay:null, dog:null, firsthand:false},
+  {name:"Phantom Power", town:"Millersville", dist:4.0, type:"Live music venue & microbrewery",
+   policy:null, pay:null, dog:null, firsthand:false},
+  {name:"Bulls Head Public House", town:"Lititz", dist:8.2, type:"Public house (British-style pub)",
+   policy:null, pay:null, dog:null, firsthand:false},
+  {name:"Columbia Kettle Works", town:"Columbia", dist:10.5, type:"Brewery taproom",
+   policy:null, pay:null, dog:null, firsthand:false},
+  {name:"Bube's Brewery", town:"Mount Joy", dist:11.6, type:"Historic brewery & biergarten",
+   policy:null, pay:null, dog:null, firsthand:false},
+  {name:"McCleary's Public House", town:"Marietta", dist:13.3, type:"Irish pub",
+   policy:null, pay:null, dog:null, firsthand:false},
+  {name:"Moo-Duck Brewery", town:"Elizabethtown", dist:17.9, type:"Brewery taproom",
+   policy:null, pay:null, dog:null, firsthand:false},
+  {name:"Fig & Barrel Pub", town:"York", dist:23.0, type:"Gastropub",
+   policy:"mixed", pay:null, dog:null, firsthand:true},
+  {name:"Holy Hound Taproom", town:"York", dist:23.1, type:"Craft beer taproom",
+   policy:null, pay:null, dog:null, firsthand:false},
+  {name:"Tröegs Independent Brewing", town:"Hershey", dist:25.0, type:"Brewery taproom",
+   policy:null, pay:null, dog:null, firsthand:false},
+  {name:"The Englewood", town:"Hummelstown", dist:25.5, type:"Listening room, brewery & restaurant (renovated barn)",
+   policy:null, pay:null, dog:null, firsthand:false},
+  {name:"XL Live", town:"Harrisburg", dist:33.3, type:"Concert venue & event center",
+   policy:null, pay:null, dog:null, firsthand:false}
+];
+
+/* The engine's pairing rule (DAMVenueMatcher.content_fits, v2.1), extended
+   for unpublished policies per the demo spec: unpublished rooms show for
+   every artist, labeled, but never as a confirmed fit. */
+function fitStatus(artist, policy){
+  if(policy === null) return "unpublished";
+  if(artist === "mixed") return "fit";
+  if(policy === "mixed") return "fit";
+  if(policy === artist) return "fit";
+  return "no";
+}
+
+function policyLabel(policy){
+  if(policy === null) return "Not yet published";
+  return policy.charAt(0).toUpperCase() + policy.slice(1);
+}
+
+function render(){
+  var radius = parseInt(document.getElementById("radius").value, 10);
+  var artist = document.getElementById("category").value;
+  document.getElementById("radiusVal").textContent = radius + " mi";
+
+  var shown = VENUES.filter(function(v){
+    return v.dist <= radius && fitStatus(artist, v.policy) !== "no";
+  }).sort(function(a,b){ return a.dist - b.dist; });
+
+  document.getElementById("count").textContent =
+    "Showing " + shown.length + " of " + VENUES.length + " rooms within " +
+    radius + " miles of Lancaster";
+
+  var html = "";
+  if(shown.length === 0){
+    html = '<p class="empty">No rooms under those terms. Widen the circle.</p>';
+  }
+  shown.forEach(function(v){
+    var fit = fitStatus(artist, v.policy);
+    html += '<article class="card">';
+    html += '<span class="dist">' + v.dist.toFixed(1) + ' mi</span>';
+    html += '<h3>' + v.name + '</h3>';
+    html += '<p class="town">' + v.town + ', PA</p>';
+    html += '<p class="badges">';
+    if(v.firsthand){
+      html += '<span class="badge b-first">Played by a working busker — firsthand</span>';
+    } else {
+      html += '<span class="badge b-cand">Candidate — unverified</span>';
+    }
+    if(fit === "fit"){
+      html += '<span class="badge b-fit">Content fit</span>';
+    } else {
+      html += '<span class="badge b-unpub">Policy not yet published — fit not confirmed</span>';
+    }
+    html += '</p>';
+    html += '<dl>';
+    html += '<dt>Room</dt><dd>' + v.type + '</dd>';
+    html += '<dt>Content policy</dt><dd>' + policyLabel(v.policy) + '</dd>';
+    html += '<dt>Pay</dt><dd>' + (v.pay === null ? "Not published" : v.pay) + '</dd>';
+    html += '<dt>Dogs</dt><dd>' + (v.dog === null ? "Not published — ask the room" : v.dog) + '</dd>';
+    html += '</dl>';
+    html += '</article>';
+  });
+  document.getElementById("list").innerHTML = html;
+}
+
+document.getElementById("radius").addEventListener("input", render);
+document.getElementById("category").addEventListener("change", render);
+render();
+</script>
+</body>
+</html>
