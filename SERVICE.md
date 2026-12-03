@@ -15,10 +15,15 @@ Rich named the components on Dec 3, 2026:
    provides, what a gig needs. (Module exists: equipment.py.)
 4. **Riders** — the rider generator: the act's requirements for a booking,
    produced per gig. (Module exists: rider generator.)
-5. **Relationships** — who you know at each room: the booking person, the
+5. **Payment preference** — when the musician is paid: before the gig,
+   after the gig, or other arrangement. Set in the profile so the booker
+   knows before anyone shakes hands. It pairs against the room's practice
+   the way content policy pairs — and the reviews' "pay as promised"
+   field closes the loop afterward. (Named by Rich, Dec 3, 2026.)
+6. **Relationships** — who you know at each room: the booking person, the
    host, who vouched, your history there. (The demo's firsthand marks are
    the seed of this.)
-6. **Signatures and email contact info** — signed confirmations/agreements
+7. **Signatures and email contact info** — signed confirmations/agreements
    kept on file (the vault; module exists: vault.py), and the email
    contacts the service sends EPKs, riders, and booking submissions to —
    "the right contacts," as the BookedStage page copy promises.

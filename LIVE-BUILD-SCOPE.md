@@ -38,7 +38,10 @@ what the profile shows, the rider hangs on it.
    covers / mixed), the artist's own PRO (ASCAP/BMI/SESAC/GMR — pairs
    against venue PROs), the garage checklist (working with / familiar
    with — the demo's two groups, editable), the rider (free text —
-   "Bottled water" is the standing example), EPK fields (one-line
+   "Bottled water" is the standing example), payment preference (paid
+   before the gig / after the gig / other arrangement — set so the
+   booker knows up front; pairs against the room's practice, and the
+   reviews' "pay as promised" field closes the loop), EPK fields (one-line
    description, songs, hear/watch links, booking email, photo).
 6. **The founder flow.** Signup counts founding members against the cap
    of 50 (decided Dec 2, 2026). Payment is NOT part of this slice — the
