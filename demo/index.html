@@ -261,8 +261,8 @@
     played the room — in this demo, an open mic set, not a paid gig; no paid booking is
     claimed for any room listed. Every other room stands as a candidate, unverified. Pay is
     shown where a room has published it or a musician knows it firsthand — the amount only
-    where the amount is known. Dog policies are shown only where a room has published them —
-    everywhere else, ask the room.</p>
+    where the amount is known. PRO affiliation and dog policies are shown only where
+    published or known firsthand — everywhere else, ask the room.</p>
   </footer>
 </div>
 
@@ -280,40 +280,45 @@
    musicians and local bands; he does not know the amounts, and no amount
    is claimed. Annie Bailey's (28-30 E King St, next door to Tellus360)
    and American Bar & Grill (1081 N Plum St) were address-verified
-   Dec 3, 2026 and added the same day. dog: null = not published. */
+   Dec 3, 2026 and added the same day. dog: null = not published.
+   pro: the venue's performing-rights affiliation (ASCAP, BMI, SESAC, GMR)
+   — null = not published and not known. Tellus360's ASCAP rests on Rich's
+   knowledge (Dec 3, 2026). It matters most to originals players: a room
+   licensed with a writer's own PRO is where his originals earn their
+   performance royalties. */
 var VENUES = [
   {name:"Tellus360", town:"Lancaster", dist:0.1, type:"Irish pub & music venue",
-   policy:"mixed", pay:"Pays — amount not published", dog:null, firsthand:true},
+   policy:"mixed", pay:"Pays — amount not published", dog:null, pro:"ASCAP", firsthand:true},
   {name:"Annie Bailey's Irish Public House", town:"Lancaster", dist:0.1, type:"Irish public house",
-   policy:null, pay:"Pays — amount not published", dog:null, firsthand:false},
+   policy:null, pay:"Pays — amount not published", dog:null, pro:null, firsthand:false},
   {name:"Zoetropolis Cinema Stillhouse", town:"Lancaster", dist:0.2, type:"Cinema, stillhouse & live music room",
-   policy:null, pay:null, dog:null, firsthand:false},
+   policy:null, pay:null, dog:null, pro:null, firsthand:false},
   {name:"West Art", town:"Lancaster", dist:0.9, type:"Arts venue in a former church — two stages",
-   policy:null, pay:null, dog:null, firsthand:false},
+   policy:null, pay:null, dog:null, pro:null, firsthand:false},
   {name:"American Bar & Grill", town:"Lancaster", dist:1.2, type:"Bar & grill with live music",
-   policy:null, pay:"Pays — amount not published", dog:null, firsthand:false},
+   policy:null, pay:"Pays — amount not published", dog:null, pro:null, firsthand:false},
   {name:"Phantom Power", town:"Millersville", dist:4.0, type:"Live music venue & microbrewery",
-   policy:null, pay:null, dog:null, firsthand:false},
+   policy:null, pay:null, dog:null, pro:null, firsthand:false},
   {name:"Bulls Head Public House", town:"Lititz", dist:8.2, type:"Public house (British-style pub)",
-   policy:null, pay:null, dog:null, firsthand:false},
+   policy:null, pay:null, dog:null, pro:null, firsthand:false},
   {name:"Columbia Kettle Works", town:"Columbia", dist:10.5, type:"Brewery taproom",
-   policy:null, pay:null, dog:null, firsthand:false},
+   policy:null, pay:null, dog:null, pro:null, firsthand:false},
   {name:"Bube's Brewery", town:"Mount Joy", dist:11.6, type:"Historic brewery & biergarten",
-   policy:null, pay:null, dog:null, firsthand:false},
+   policy:null, pay:null, dog:null, pro:null, firsthand:false},
   {name:"McCleary's Public House", town:"Marietta", dist:13.3, type:"Irish pub",
-   policy:null, pay:null, dog:null, firsthand:false},
+   policy:null, pay:null, dog:null, pro:null, firsthand:false},
   {name:"Moo-Duck Brewery", town:"Elizabethtown", dist:17.9, type:"Brewery taproom",
-   policy:null, pay:null, dog:null, firsthand:false},
+   policy:null, pay:null, dog:null, pro:null, firsthand:false},
   {name:"Fig & Barrel Pub", town:"York", dist:23.0, type:"Gastropub",
-   policy:"mixed", pay:null, dog:null, firsthand:true},
+   policy:"mixed", pay:null, dog:null, pro:null, firsthand:true},
   {name:"Holy Hound Taproom", town:"York", dist:23.1, type:"Craft beer taproom",
-   policy:null, pay:null, dog:null, firsthand:false},
+   policy:null, pay:null, dog:null, pro:null, firsthand:false},
   {name:"Tröegs Independent Brewing", town:"Hershey", dist:25.0, type:"Brewery taproom",
-   policy:null, pay:null, dog:null, firsthand:false},
+   policy:null, pay:null, dog:null, pro:null, firsthand:false},
   {name:"The Englewood", town:"Hummelstown", dist:25.5, type:"Listening room, brewery & restaurant (renovated barn)",
-   policy:null, pay:null, dog:null, firsthand:false},
+   policy:null, pay:null, dog:null, pro:null, firsthand:false},
   {name:"XL Live", town:"Harrisburg", dist:33.3, type:"Concert venue & event center",
-   policy:null, pay:null, dog:null, firsthand:false}
+   policy:null, pay:null, dog:null, pro:null, firsthand:false}
 ];
 
 /* The engine's pairing rule (DAMVenueMatcher.content_fits, v2.1), extended
@@ -371,6 +376,7 @@ function render(){
     html += '<dt>Room</dt><dd>' + v.type + '</dd>';
     html += '<dt>Content policy</dt><dd>' + policyLabel(v.policy) + '</dd>';
     html += '<dt>Pay</dt><dd>' + (v.pay === null ? "Not published" : v.pay) + '</dd>';
+    html += '<dt>PRO affiliation</dt><dd>' + (v.pro === null ? "Not published" : v.pro) + '</dd>';
     html += '<dt>Dogs</dt><dd>' + (v.dog === null ? "Not published — ask the room" : v.dog) + '</dd>';
     html += '</dl>';
     html += '</article>';

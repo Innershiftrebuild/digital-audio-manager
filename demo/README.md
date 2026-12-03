@@ -47,6 +47,15 @@ reads "Not published." Dog policies are likewise unpublished for every room
 in this demo — the card reads "Not published — ask the room." Nothing on the
 page invents a pay figure, a content policy, or a dog policy.
 
+Every card also carries a **PRO affiliation** line (added Dec 3, 2026): the
+venue's performing-rights organization — ASCAP, BMI, SESAC, or GMR. It is a
+first-class field for the same reason pay is: for a musician playing
+originals, a room licensed with his own PRO is where his songs earn their
+performance royalties. Tellus360's reads ASCAP, on Rich's knowledge; every
+other room's is unpublished. In the full DAM, PRO pairs against the artist
+the way content policy does — an ASCAP writer's originals belong in
+ASCAP rooms.
+
 ## The rooms (16)
 
 Firsthand: Tellus360 (Lancaster, 0.1 mi), Fig & Barrel Pub (York, 23.0 mi).
