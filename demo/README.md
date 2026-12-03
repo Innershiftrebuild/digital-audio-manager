@@ -26,6 +26,26 @@ that radius, with the artist category set to Originals.
   "Policy not yet published — fit not confirmed" — they are never presented
   as a confirmed fit.
 
+## Preview sections
+
+Below the performer profile, the page carries three static preview sections —
+tastes of the full-service components recorded in `../SERVICE.md`, shown with
+the demo performer's own material:
+
+- **The Garage** — a checklist in two groups, "Working with" and "Familiar
+  with": the kit he carries (acoustic guitar, soft gig bag, capo, tuner,
+  spare strings, fingerless gloves, tip jar, bottled water; PA system and
+  microphone & stand unticked) and the work he knows (playing unplugged,
+  outdoor busking, open mic nights, originals and covers, playing for tips).
+- **The EPK** — a sample act profile card for Busker One: his line, his
+  songs, and his hear / watch / book links. Simple on purpose — the EPK is
+  the act, not the equipment.
+- **The Rider** — what the act needs from the room. His whole list:
+  "Bottled water."
+
+In the full service, each of these lives in the member's own profile; here
+they are fixed previews only — nothing on the page is editable or stored.
+
 ## The listing rule
 
 Every room on the page is a real room, verified on Dec 2, 2026. Two carry a
