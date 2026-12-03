@@ -61,6 +61,13 @@
     background-repeat:no-repeat;
   }
   .hero .wrap{position:relative;}
+  .login-btn{
+    position:absolute; top:2px; right:0;
+    font:inherit; font-size:.82rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--cyan); background:rgba(46,197,232,.07);
+    border:1px solid rgba(46,197,232,.55); border-radius:999px;
+    padding:8px 18px; cursor:default;
+  }
   .kicker{
     display:inline-block; font-size:.72rem; font-weight:700; letter-spacing:2.5px;
     text-transform:uppercase; color:var(--cyan2);
@@ -263,6 +270,7 @@
 
 <header class="hero">
   <div class="wrap">
+    <button class="login-btn" type="button">Log in</button>
     <span class="kicker">Live demo</span>
     <h1><a class="bs" href="https://bookedstage.com">BookedStage</a> — <span class="dam">the DAM</span> <span class="demo-word">demo</span></h1>
     <p class="tagline">Venue matching for working musicians — the DAM begins where the DAW ends.</p>
