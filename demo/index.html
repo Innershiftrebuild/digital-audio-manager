@@ -258,8 +258,9 @@
     </nav>
     <p>Distances are straight-line miles from Lancaster center (40.0379, -76.3055).
     A room earns a firsthand mark only from a named vouch by a musician recorded as having
-    played the room; every other room stands as a candidate, unverified. Pay and dog policies
-    are shown only where a room has published them — everywhere else, ask the room.</p>
+    played the room — in this demo, an open mic set, not a paid gig; no paid booking is
+    claimed for any room listed. Every other room stands as a candidate, unverified. Pay and
+    dog policies are shown only where a room has published them — everywhere else, ask the room.</p>
   </footer>
 </div>
 
@@ -268,8 +269,9 @@
 /* Venue data — real rooms, verified Dec 2, 2026.
    policy: "originals" | "covers" | "mixed" | null (not yet published).
    Only the two firsthand rooms carry a policy, from the performer's own
-   firsthand record (both host open mics he has played, where originals and
-   covers share the night). Every other room's policy is unpublished.
+   firsthand record (both host open mics he has played — open mic sets, not
+   paid gigs — where originals and covers share the night). Every other
+   room's policy is unpublished.
    pay: null = not published. dog: null = not published. */
 var VENUES = [
   {name:"Tellus360", town:"Lancaster", dist:0.1, type:"Irish pub & music venue",
@@ -343,7 +345,7 @@ function render(){
     html += '<p class="town">' + v.town + ', PA</p>';
     html += '<p class="badges">';
     if(v.firsthand){
-      html += '<span class="badge b-first">Played by a working busker — firsthand</span>';
+      html += '<span class="badge b-first">Played its open mic — firsthand</span>';
     } else {
       html += '<span class="badge b-cand">Candidate — unverified</span>';
     }

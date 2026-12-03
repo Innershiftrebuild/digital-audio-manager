@@ -30,9 +30,10 @@ that radius, with the artist category set to Originals.
 
 Every room on the page is a real room, verified on Dec 2, 2026. Two carry a
 firsthand mark — Tellus360 (Lancaster) and Fig & Barrel Pub (York) — because a
-working busker is recorded as having played them (their open mics, where
-originals and covers share the night; that firsthand record is also the basis
-for their "mixed" content policy). Every other room is labeled
+working busker is recorded as having played them (their open mics — open mic
+sets, not paid gigs; no paid booking is claimed for any room on the page —
+where originals and covers share the night; that firsthand record is also the
+basis for their "mixed" content policy). Every other room is labeled
 "Candidate — unverified," per the settled BookedStage rule: candidates stand
 marked unverified, and a room earns trust only from a named firsthand vouch by
 a musician recorded as having played it.
