@@ -1,0 +1,29 @@
+# BookedStage — the full subscription service (Rich's scope, Dec 3, 2026)
+
+The demo (demo/) is only the distance search — the storefront window.
+The subscription service behind it holds the working musician's whole kit.
+Rich named the components on Dec 3, 2026:
+
+1. **Garage** — where your tools are stored. The home base of the service:
+   the musician's gear and working materials live here.
+2. **EPK** — the Electronic Press Kit: the packet that sells the act to a
+   room (who you are, what you sound like, photos, songs, where you've
+   played, how to book you). Rich's press kit (built Dec 2, 2026, sent to
+   Music For Everyone and to Waters Retail Group) is his EPK in document
+   form; in the service it lives as a profile the DAM can send.
+3. **Equipment** — the equipment registry: what you own, what a room
+   provides, what a gig needs. (Module exists: equipment.py.)
+4. **Riders** — the rider generator: the act's requirements for a booking,
+   produced per gig. (Module exists: rider generator.)
+5. **Relationships** — who you know at each room: the booking person, the
+   host, who vouched, your history there. (The demo's firsthand marks are
+   the seed of this.)
+6. **Signatures and email contact info** — signed confirmations/agreements
+   kept on file (the vault; module exists: vault.py), and the email
+   contacts the service sends EPKs, riders, and booking submissions to —
+   "the right contacts," as the BookedStage page copy promises.
+
+Venue matching (the demo) is the one component already standing in public.
+The rest comes out with the full subscription service — accounts, storage,
+and sending — per Rich's order: demo first, founder offer second, the pay
+button last.
