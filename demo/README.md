@@ -1,7 +1,7 @@
 # BookedStage — the DAM demo
 
 A single page (`index.html` plus one local hero illustration,
-`jordan-night.webp` — no external dependencies; open it in any browser,
+`daisy-night.webp` — no external dependencies; open it in any browser,
 phone included) that demonstrates the DAM's venue matching for one specific
 working performer.
 
