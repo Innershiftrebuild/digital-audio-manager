@@ -5,10 +5,11 @@ A single page (`index.html` plus one local hero illustration,
 phone included) that demonstrates the DAM's venue matching for one specific
 working performer.
 
-## The tester's shape
+## The musician it is built for
 
-Built for a working busker: one man, a car, a dog, and a guitar on his back.
-Home base: Lancaster, PA. Working radius: 30 miles. The page opens at exactly
+Built for the musician who has finished recording and now seeks the gig.
+The DAM begins where the DAW ends. This demo runs from a home base of
+Lancaster, PA, working radius 30 miles. The page opens at exactly
 that radius, with the artist category set to Originals.
 
 ## What it does
