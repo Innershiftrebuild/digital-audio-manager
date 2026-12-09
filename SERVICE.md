@@ -32,3 +32,11 @@ Venue matching (the demo) is the one component already standing in public.
 The rest comes out with the full subscription service — accounts, storage,
 and sending — per Rich's order: demo first, founder offer second, the pay
 button last.
+
+## File delivery — by link, never by heavy attachment (Rich, Dec 9, 2026)
+
+"We can't just be dropping huge files into stranger's emails." Recordings
+and EPK materials travel as links, not attachments. Where a room requires
+files, the avenue is a Google Drive or Dropbox request/link — the musician
+shares a link, the room pulls what it needs. A link is the default; a heavy
+attachment into a stranger's inbox is never the method.
